@@ -1,0 +1,37 @@
+.pragma-mercury-settings h1 .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+	line-height: 1;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+/*
+ * Core's own .card (wp-admin/css/forms.css) caps out at max-width: 520px,
+ * which is meant for narrow feature blurbs. Our cards hold a settings form
+ * and a wide code snippet, so we let them fill the available width instead,
+ * keeping every other part of the native styling (border, background,
+ * spacing) untouched.
+ */
+.pragma-mercury-settings .card {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.pragma-mercury-settings .card h2 {
+	margin-top: 0;
+}
+
+.pragma-mercury-settings .pragma-mercury-snippet {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	padding: 12px;
+}
