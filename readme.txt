@@ -41,7 +41,7 @@ This plugin makes no external HTTP requests and does not collect any data. The o
 2. Go to **Settings → Pardot Auto Height**.
 3. Tick **Enable auto-height**.
 4. Enter your **Trusted Pardot domain**, the "go." tracker domain your forms are served from (for example `https://go.example.com`).
-5. Leave **Extra height buffer** at its default of 250px, or adjust it as needed. This is the amount we would generally recommend, mainly to prevent a scrollbar flash when a form expands to show validation errors.
+5. Leave **Extra height buffer** at its default of 200px, or adjust it as needed. This is the amount we would generally recommend, mainly to prevent a scrollbar flash when a form expands to show validation errors.
 6. Copy the generated code block into your Pardot account, under **Marketing → Forms → Layout Templates**, into the **Header** section of the layout template your embedded forms use.
 7. Once that code is live on the Pardot side, tick **Pardot code added** to confirm, then save.
 8. If auto-height does not seem to be applying, kindly tick **Enable debug logging**, save, then open a page with an embedded form and check your browser console. Please see the FAQ below for what to look for.

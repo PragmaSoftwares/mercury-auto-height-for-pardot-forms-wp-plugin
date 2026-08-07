@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       Mercury – Auto Height for Pardot Forms
- * Plugin URI:        https://www.pragmasoftwares.com/
  * Description:       Automatically adjusts the height of embedded Marketing Cloud Account Engagement (Pardot) iframe forms, eliminating scrollbars and clipped content.
  * Version:           1.0.0
  * Requires at least: 6.0
@@ -10,7 +9,7 @@
  * Author URI:        https://www.pragmasoftwares.com/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       pragma-mercury-pardot-auto-height
+ * Text Domain:       mercury-auto-height-for-pardot-forms
  *
  * @package Pragma_Mercury_Pardot_Auto_Height
  */

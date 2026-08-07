@@ -23,9 +23,9 @@ class Settings {
 	const OPTION_DEBUG               = 'pragma_mercury_debug_enabled';
 	const OPTION_DELETE_ON_UNINSTALL = 'pragma_mercury_delete_data_on_uninstall';
 
-	const DEFAULT_BUFFER = 250;
+	const DEFAULT_BUFFER = 200;
 
-	const PAGE_SLUG      = 'pragma-mercury-pardot-auto-height';
+	const PAGE_SLUG      = 'mercury-auto-height-for-pardot-forms';
 	const SETTINGS_GROUP = 'pragma_mercury_settings';
 
 	/**
@@ -49,7 +49,7 @@ class Settings {
 		$settings_link = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ),
-			esc_html__( 'Settings', 'pragma-mercury-pardot-auto-height' )
+			esc_html__( 'Settings', 'mercury-auto-height-for-pardot-forms' )
 		);
 
 		array_unshift( $links, $settings_link );
@@ -62,8 +62,8 @@ class Settings {
 	 */
 	public static function register_settings_page() {
 		add_options_page(
-			__( 'Mercury – Auto Height for Pardot Forms', 'pragma-mercury-pardot-auto-height' ),
-			__( 'Pardot Auto Height', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Mercury – Auto Height for Pardot Forms', 'mercury-auto-height-for-pardot-forms' ),
+			__( 'Pardot Auto Height', 'mercury-auto-height-for-pardot-forms' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_settings_page' )
@@ -136,14 +136,14 @@ class Settings {
 
 		add_settings_section(
 			'pragma_mercury_main_section',
-			__( 'Auto-Height Settings', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Auto-Height Settings', 'mercury-auto-height-for-pardot-forms' ),
 			'__return_false',
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			self::OPTION_ENABLED,
-			__( 'Enable auto-height', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Enable auto-height', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_enabled_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -151,7 +151,7 @@ class Settings {
 
 		add_settings_field(
 			self::OPTION_ORIGIN,
-			__( 'Trusted Pardot domain', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Trusted Pardot domain', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_origin_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -159,7 +159,7 @@ class Settings {
 
 		add_settings_field(
 			self::OPTION_BUFFER,
-			__( 'Extra height buffer (px)', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Extra height buffer (px)', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_buffer_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -167,7 +167,7 @@ class Settings {
 
 		add_settings_field(
 			self::OPTION_CONFIRMED,
-			__( 'Pardot code added', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Pardot code added', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_confirmed_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -175,7 +175,7 @@ class Settings {
 
 		add_settings_field(
 			self::OPTION_DEBUG,
-			__( 'Enable debug logging', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Enable debug logging', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_debug_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -183,7 +183,7 @@ class Settings {
 
 		add_settings_field(
 			self::OPTION_DELETE_ON_UNINSTALL,
-			__( 'Delete all plugin data on uninstall', 'pragma-mercury-pardot-auto-height' ),
+			__( 'Delete all plugin data on uninstall', 'mercury-auto-height-for-pardot-forms' ),
 			array( __CLASS__, 'render_delete_on_uninstall_field' ),
 			self::PAGE_SLUG,
 			'pragma_mercury_main_section'
@@ -241,7 +241,7 @@ class Settings {
 		?>
 		<label for="<?php echo esc_attr( self::OPTION_ENABLED ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::OPTION_ENABLED ); ?>" name="<?php echo esc_attr( self::OPTION_ENABLED ); ?>" value="1" <?php checked( $value, true ); ?> />
-			<?php esc_html_e( 'Apply auto-height to Pardot forms embedded on this site.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'Apply auto-height to Pardot forms embedded on this site.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</label>
 		<?php
 	}
@@ -254,7 +254,7 @@ class Settings {
 		?>
 		<input type="text" class="regular-text code" id="<?php echo esc_attr( self::OPTION_ORIGIN ); ?>" name="<?php echo esc_attr( self::OPTION_ORIGIN ); ?>" value="<?php echo esc_attr( $value ); ?>" placeholder="https://go.yourdomain.com" />
 		<p class="description">
-			<?php esc_html_e( 'This should be your Pardot or Account Engagement tracker domain, the "go." domain your forms are actually served from, since only messages sent from this exact origin will be trusted.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'This should be your Pardot or Account Engagement tracker domain, the "go." domain your forms are actually served from, since only messages sent from this exact origin will be trusted.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</p>
 		<?php
 	}
@@ -265,12 +265,12 @@ class Settings {
 	public static function render_buffer_field() {
 		$value = get_option( self::OPTION_BUFFER, self::DEFAULT_BUFFER );
 		?>
-		<input type="number" min="0" step="1" class="small-text" id="<?php echo esc_attr( self::OPTION_BUFFER ); ?>" name="<?php echo esc_attr( self::OPTION_BUFFER ); ?>" value="<?php echo esc_attr( $value ); ?>" /> <?php esc_html_e( 'px', 'pragma-mercury-pardot-auto-height' ); ?>
+		<input type="number" min="0" step="1" class="small-text" id="<?php echo esc_attr( self::OPTION_BUFFER ); ?>" name="<?php echo esc_attr( self::OPTION_BUFFER ); ?>" value="<?php echo esc_attr( $value ); ?>" /> <?php esc_html_e( 'px', 'mercury-auto-height-for-pardot-forms' ); ?>
 		<p class="description">
 			<?php
 			printf(
 				/* translators: %d: recommended buffer value in pixels. */
-				esc_html__( 'This is added on top of the height reported by the form, mainly to avoid a scrollbar flash when the form expands to show validation errors. We would recommend keeping %d px, which is also the default.', 'pragma-mercury-pardot-auto-height' ),
+				esc_html__( 'This is added on top of the height reported by the form, mainly to avoid a scrollbar flash when the form expands to show validation errors. We would recommend keeping %d px, which is also the default.', 'mercury-auto-height-for-pardot-forms' ),
 				(int) self::DEFAULT_BUFFER
 			);
 			?>
@@ -286,10 +286,10 @@ class Settings {
 		?>
 		<label for="<?php echo esc_attr( self::OPTION_DEBUG ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::OPTION_DEBUG ); ?>" name="<?php echo esc_attr( self::OPTION_DEBUG ); ?>" value="1" <?php checked( $value, true ); ?> />
-			<?php esc_html_e( 'Log every height message received to the browser console, for troubleshooting.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'Log every height message received to the browser console, for troubleshooting.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Once enabled, kindly check your browser console on any page that has an embedded Pardot form, to see the debug log there.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'Once enabled, kindly check your browser console on any page that has an embedded Pardot form, to see the debug log there.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</p>
 		<?php
 	}
@@ -302,10 +302,10 @@ class Settings {
 		?>
 		<label for="<?php echo esc_attr( self::OPTION_DELETE_ON_UNINSTALL ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::OPTION_DELETE_ON_UNINSTALL ); ?>" name="<?php echo esc_attr( self::OPTION_DELETE_ON_UNINSTALL ); ?>" value="1" <?php checked( $value, true ); ?> />
-			<?php esc_html_e( 'Permanently delete every setting this plugin has saved, whenever it is deleted.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'Permanently delete every setting this plugin has saved, whenever it is deleted.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Off by default. If left unchecked, deleting this plugin keeps your settings in place, so reinstalling it later brings everything back exactly as it was. Tick this only if you would genuinely like everything removed for good.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'Off by default. If left unchecked, deleting this plugin keeps your settings in place, so reinstalling it later brings everything back exactly as it was. Tick this only if you would genuinely like everything removed for good.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</p>
 		<?php
 	}
@@ -318,13 +318,13 @@ class Settings {
 		?>
 		<label for="<?php echo esc_attr( self::OPTION_CONFIRMED ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::OPTION_CONFIRMED ); ?>" name="<?php echo esc_attr( self::OPTION_CONFIRMED ); ?>" value="1" <?php checked( $value, true ); ?> />
-			<?php esc_html_e( 'I confirm that I have added the code below to the header of my Pardot Form Layout Template.', 'pragma-mercury-pardot-auto-height' ); ?>
+			<?php esc_html_e( 'I confirm that I have added the code below to the header of my Pardot Form Layout Template.', 'mercury-auto-height-for-pardot-forms' ); ?>
 		</label>
 		<div class="notice notice-warning inline">
 			<p>
 				<?php
 				echo wp_kses(
-					__( '<strong>Important:</strong> this plugin does not auto-resize forms on its own. It also needs the code below added to your Pardot Form Layout Template, without that, forms will simply keep their normal height.', 'pragma-mercury-pardot-auto-height' ),
+					__( '<strong>Important:</strong> this plugin does not auto-resize forms on its own. It also needs the code below added to your Pardot Form Layout Template, without that, forms will simply keep their normal height.', 'mercury-auto-height-for-pardot-forms' ),
 					array( 'strong' => array() )
 				);
 				?>
@@ -362,19 +362,19 @@ class Settings {
 		<div class="wrap pragma-mercury-settings">
 			<h1>
 				<span class="dashicons dashicons-editor-expand" aria-hidden="true"></span>
-				<?php esc_html_e( 'Mercury – Auto Height for Pardot Forms', 'pragma-mercury-pardot-auto-height' ); ?>
+				<?php esc_html_e( 'Mercury – Auto Height for Pardot Forms', 'mercury-auto-height-for-pardot-forms' ); ?>
 			</h1>
 
 			<div class="notice notice-success inline">
 				<p>
-					<?php esc_html_e( '"Pardot" is still the name most people search for and use in conversation, although Salesforce now officially calls the product Marketing Cloud Account Engagement. This plugin works with both names.', 'pragma-mercury-pardot-auto-height' ); ?>
+					<?php esc_html_e( '"Pardot" is still the name most people search for and use in conversation, although Salesforce now officially calls the product Marketing Cloud Account Engagement. This plugin works with both names.', 'mercury-auto-height-for-pardot-forms' ); ?>
 				</p>
 			</div>
 
 			<?php if ( $enabled && ! $confirmed ) : ?>
 				<div class="notice notice-warning inline">
 					<p>
-						<?php esc_html_e( 'Auto-height is enabled, but you have not yet confirmed adding the required code to your Pardot Form Layout Template, so embedded forms will keep their default height until that code is actually live on the Pardot side.', 'pragma-mercury-pardot-auto-height' ); ?>
+						<?php esc_html_e( 'Auto-height is enabled, but you have not yet confirmed adding the required code to your Pardot Form Layout Template, so embedded forms will keep their default height until that code is actually live on the Pardot side.', 'mercury-auto-height-for-pardot-forms' ); ?>
 					</p>
 				</div>
 			<?php endif; ?>
@@ -390,22 +390,22 @@ class Settings {
 			</div>
 
 			<div class="card">
-				<h2><?php esc_html_e( 'How it works', 'pragma-mercury-pardot-auto-height' ); ?></h2>
+				<h2><?php esc_html_e( 'How it works', 'mercury-auto-height-for-pardot-forms' ); ?></h2>
 				<ol>
-					<li><?php esc_html_e( 'Enable auto-height and enter your trusted Pardot domain below, then save.', 'pragma-mercury-pardot-auto-height' ); ?></li>
+					<li><?php esc_html_e( 'Enable auto-height and enter your trusted Pardot domain below, then save.', 'mercury-auto-height-for-pardot-forms' ); ?></li>
 					<li>
 						<?php
 						echo wp_kses(
-							__( 'Copy the code below into your Pardot account, under <strong>Marketing → Forms → Layout Templates</strong>, into the <strong>Header</strong> section of the layout template your forms use.', 'pragma-mercury-pardot-auto-height' ),
+							__( 'Copy the code below into your Pardot account, under <strong>Marketing → Forms → Layout Templates</strong>, into the <strong>Header</strong> section of the layout template your forms use.', 'mercury-auto-height-for-pardot-forms' ),
 							array( 'strong' => array() )
 						);
 						?>
 					</li>
-					<li><?php esc_html_e( 'Once the code is live on the Pardot side, tick the confirmation box below and save again.', 'pragma-mercury-pardot-auto-height' ); ?></li>
+					<li><?php esc_html_e( 'Once the code is live on the Pardot side, tick the confirmation box below and save again.', 'mercury-auto-height-for-pardot-forms' ); ?></li>
 					<li>
 						<?php
 						echo wp_kses(
-							__( 'If auto-height does not seem to be working, kindly tick <strong>Enable debug logging</strong> above, save, then open a page that has a form on it and check your browser console. There is no need to wait around, since this gives an instant answer either way. A <strong>"received height"</strong> line in the console means everything is working as expected. If there is no such line, it generally means the code from step 2 has not yet reached the Pardot side.', 'pragma-mercury-pardot-auto-height' ),
+							__( 'If auto-height does not seem to be working, kindly tick <strong>Enable debug logging</strong> above, save, then open a page that has a form on it and check your browser console. There is no need to wait around, since this gives an instant answer either way. A <strong>"received height"</strong> line in the console means everything is working as expected. If there is no such line, it generally means the code from step 2 has not yet reached the Pardot side.', 'mercury-auto-height-for-pardot-forms' ),
 							array(
 								'strong' => array(),
 							)
@@ -416,11 +416,11 @@ class Settings {
 			</div>
 
 			<div class="card">
-				<h2><?php esc_html_e( 'Code to add to your Pardot Form Layout Template header', 'pragma-mercury-pardot-auto-height' ); ?></h2>
+				<h2><?php esc_html_e( 'Code to add to your Pardot Form Layout Template header', 'mercury-auto-height-for-pardot-forms' ); ?></h2>
 				<textarea readonly class="pragma-mercury-snippet" rows="20"><?php echo esc_textarea( $snippet ); ?></textarea>
 				<p>
-					<button type="button" class="button pragma-mercury-copy" aria-live="polite" data-default-label="<?php echo esc_attr__( 'Copy code', 'pragma-mercury-pardot-auto-height' ); ?>" data-copied-label="<?php echo esc_attr__( 'Copied!', 'pragma-mercury-pardot-auto-height' ); ?>">
-						<?php esc_html_e( 'Copy code', 'pragma-mercury-pardot-auto-height' ); ?>
+					<button type="button" class="button pragma-mercury-copy" aria-live="polite" data-default-label="<?php echo esc_attr__( 'Copy code', 'mercury-auto-height-for-pardot-forms' ); ?>" data-copied-label="<?php echo esc_attr__( 'Copied!', 'mercury-auto-height-for-pardot-forms' ); ?>">
+						<?php esc_html_e( 'Copy code', 'mercury-auto-height-for-pardot-forms' ); ?>
 					</button>
 				</p>
 			</div>
