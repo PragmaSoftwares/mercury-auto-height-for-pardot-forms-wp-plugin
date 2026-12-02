@@ -4,7 +4,7 @@ Tags: pardot, iframe, account engagement, salesforce, forms
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,10 +88,17 @@ By default, nothing. Deleting the plugin leaves your saved settings in place, so
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: the generated code snippet now works when placed in the `<head>` of your Pardot layout template, as well as in its `<body>`. Earlier, in the `<head>`, the form height was set on the first load only and was not updated after that, for example when validation messages appeared.
+* If you had added the snippet to the `<head>` of your layout template, please copy it again from **Settings → Pardot Auto Height** and replace the old one in your Pardot layout template.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+The Pardot snippet now keeps the form height updated when placed in the head of the layout template. If you added it there, please copy the code again from Settings → Pardot Auto Height and replace it in your Pardot layout template.
 
 = 1.0.0 =
 Initial release.

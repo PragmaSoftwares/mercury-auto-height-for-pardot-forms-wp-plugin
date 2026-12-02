@@ -499,13 +499,21 @@ class Settings {
     window.addEventListener("load", sendHeight);
   }
 
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(sendHeight).observe(document.body);
+  function watchBody() {
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(sendHeight).observe(document.body);
+    } else {
+      var ticks = 0, iv = setInterval(function () {
+        sendHeight();
+        if (++ticks > 20) clearInterval(iv);
+      }, 500);
+    }
+  }
+
+  if (document.body) {
+    watchBody();
   } else {
-    var ticks = 0, iv = setInterval(function () {
-      sendHeight();
-      if (++ticks > 20) clearInterval(iv);
-    }, 500);
+    document.addEventListener("DOMContentLoaded", watchBody);
   }
   window.addEventListener("resize", sendHeight);
 })();
